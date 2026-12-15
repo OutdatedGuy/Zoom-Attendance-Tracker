@@ -1,6 +1,6 @@
 # dart run icons_launcher:create
 icons_launcher:
-  image_path: "assets/app_logo.png"
+  image_path: "assets/rounded_logo.png"
   platforms:
     android:
       enable: true
@@ -11,10 +11,12 @@ icons_launcher:
       enable: false
     web:
       enable: true
-      favicon_path: "assets/web_logo.png"
+      maskable_image_path: "assets/pwa_maskable_icon.png"
+      favicon_output_extension: ".ico"
     macos:
       enable: false
     windows:
       enable: true
+      image_path: "assets/windows_logo.png"
     linux:
       enable: true
