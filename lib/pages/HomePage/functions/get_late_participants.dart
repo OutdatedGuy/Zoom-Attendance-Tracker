@@ -55,7 +55,7 @@ List<String> getLateParticipants({
 
   final waitingRoomData = parsedCsv
       .where((row) => row[waitRoomColumnIndex] == 'Yes')
-      .toList();
+      .toList(growable: false);
 
   try {
     final onTimeParticipants = waitingRoomData
@@ -66,7 +66,7 @@ List<String> getLateParticipants({
               0;
         })
         .map((e) => e[nameColumnIndex].toString().toLowerCase().trim())
-        .toList();
+        .toSet();
 
     final lateParticipants = waitingRoomData
         .where((row) {
@@ -88,7 +88,7 @@ List<String> getLateParticipants({
     return lateParticipants
         .map((e) => e.capitalizeEveryWord())
         .toSet()
-        .toList();
+        .toList(growable: false);
   } on Exception {
     throw Exception(
       'Invalid Join Time format. Please make sure that the Join Time column contains '
