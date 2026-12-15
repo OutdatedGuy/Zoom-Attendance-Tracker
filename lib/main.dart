@@ -3,11 +3,11 @@ import 'dart:io';
 
 // Flutter Packages
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Third Party Packages
 import 'package:flutter_native_splash/flutter_native_splash.dart';
-import 'package:window_size/window_size.dart';
+import 'package:window_manager/window_manager.dart';
 
 // Pages
 import 'package:attendance_tracker/pages/HomePage/home_page.dart';
@@ -17,20 +17,9 @@ void main() async {
   FlutterNativeSplash.remove();
 
   if (!kIsWeb && (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
-    setWindowMinSize(const Size(400, 900));
-    // Open the app in the center of the screen
-    await getCurrentScreen().then((screen) {
-      setWindowFrame(
-        Rect.fromCenter(
-          center: Offset(
-            (screen?.visibleFrame.width ?? 1920) / 2,
-            (screen?.visibleFrame.height ?? 1080) / 2,
-          ),
-          width: 1080,
-          height: 900,
-        ),
-      );
-    });
+    WindowManager.instance.getCurrent()
+      ?..minimumSize = const Size(320, 480).toNative()
+      ..contentSize = const Size(800, 660).toNative();
   }
 
   runApp(const MyApp());
@@ -46,6 +35,10 @@ class MyApp extends StatelessWidget {
       theme: _getThemeData(),
       darkTheme: _getThemeData(brightness: Brightness.dark),
       home: const HomePage(),
+      builder: (_, child) {
+        if (child == null) return const SizedBox.shrink();
+        return MaterialUiCompatibilityBridge(child: child);
+      },
     );
   }
 

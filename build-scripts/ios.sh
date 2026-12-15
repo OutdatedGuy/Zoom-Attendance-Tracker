@@ -1,9 +1,8 @@
 flutter clean &&
 flutter pub get &&
 
-cd ios &&
-pod install --repo-update &&
-cd .. &&
+xcodebuild -resolvePackageDependencies -workspace ios/Runner.xcworkspace -scheme Runner &&
+xcodebuild -resolvePackageDependencies -project ios/Runner.xcodeproj -scheme Runner &&
 
 flutter build ipa --release --obfuscate --split-debug-info="build/obfuscation-debug-symbols/ios" &&
 

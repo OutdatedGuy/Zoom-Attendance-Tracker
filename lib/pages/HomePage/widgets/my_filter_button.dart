@@ -1,13 +1,12 @@
 // Flutter Packages
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MyFilterButton extends StatelessWidget {
   const MyFilterButton({
     super.key,
-    required bool hidden,
-    required VoidCallback onPressed,
-  }) : _hidden = hidden,
-       _onPressed = onPressed;
+    required this._hidden,
+    required this._onPressed,
+  });
 
   final bool _hidden;
   final VoidCallback _onPressed;

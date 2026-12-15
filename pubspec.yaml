@@ -19,7 +19,8 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 2.0.0+5
 
 environment:
-  sdk: ^3.9.2
+  sdk: ^3.14.3
+  flutter: ">=3.50.0 <3.51.0"
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -29,17 +30,15 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   csv: ^6.0.0
+  cupertino_ui: ^1.1.8
   desktop_drop: ^0.7.0
   dotted_border: ^3.1.0
   file_picker: ^10.1.2
   flutter:
     sdk: flutter
   flutter_native_splash: ^2.2.19
-  window_size:
-    git:
-      url: https://github.com/google/flutter-desktop-embedding.git
-      ref: main
-      path: plugins/window_size
+  material_ui: ^1.14.0
+  window_manager: ^0.7.2
 
 dev_dependencies:
   flutter_lints: ^6.0.0

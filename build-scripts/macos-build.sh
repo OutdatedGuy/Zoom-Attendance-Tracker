@@ -1,9 +1,8 @@
 flutter clean &&
 flutter pub get &&
 
-cd macos &&
-pod install --repo-update &&
-cd .. &&
+xcodebuild -resolvePackageDependencies -workspace macos/Runner.xcworkspace -scheme Runner &&
+xcodebuild -resolvePackageDependencies -project macos/Runner.xcodeproj -scheme Runner &&
 
 rm -rf "installers/dmg_creator/Attendance Tracker for Zoom.app" &&
 

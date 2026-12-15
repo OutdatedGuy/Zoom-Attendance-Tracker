@@ -1,5 +1,5 @@
 // Flutter Packages
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 // Third Party Packages
@@ -56,9 +56,8 @@ class _HomePageState extends State<HomePage> {
               child: Container(
                 foregroundDecoration: BoxDecoration(
                   color: _isFileHovered
-                      ? Theme.of(
-                          context,
-                        ).colorScheme.primary.withValues(alpha: 0.420)
+                      ? Theme.of(context).colorScheme.primary
+                            .withValues(alpha: 0.420)
                       : null,
                   borderRadius: BorderRadius.circular(12),
                 ),
