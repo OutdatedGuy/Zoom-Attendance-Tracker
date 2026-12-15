@@ -23,9 +23,7 @@ List<String> getLateParticipants({
 }) {
   // Decode the CSV data from the Uint8List
   final decodedCsv = utf8.decode(fileData);
-  // Use the CsvToListConverter from the csv package to parse the CSV data
-  const csvConverter = CsvToListConverter(shouldParseNumbers: false);
-  final parsedCsv = csvConverter.convert(decodedCsv);
+  final parsedCsv = csv.decode(decodedCsv);
 
   final headerRow = List<String>.from(parsedCsv[0], growable: false);
 
