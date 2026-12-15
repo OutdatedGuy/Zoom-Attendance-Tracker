@@ -24,27 +24,28 @@ List<String> getLateParticipants({
   // Decode the CSV data from the Uint8List
   final decodedCsv = utf8.decode(fileData);
   // Use the CsvToListConverter from the csv package to parse the CSV data
-  const csvConverter = CsvToListConverter();
+  const csvConverter = CsvToListConverter(shouldParseNumbers: false);
   final parsedCsv = csvConverter.convert(decodedCsv);
 
-  final nameColumnIndex = parsedCsv[0].indexWhere((element) {
-    return RegExp(
-      r'Name \(Original Name\)',
-      caseSensitive: false,
-    ).hasMatch(element);
-  });
-  final joinTimeColumnIndex = parsedCsv[0].indexWhere(
-    (element) => RegExp('Join Time', caseSensitive: false).hasMatch(element),
-  );
-  final waitRoomColumnIndex = parsedCsv[0].indexWhere((element) {
-    return RegExp('In Waiting Room', caseSensitive: false).hasMatch(element);
-  });
+  final headerRow = List<String>.from(parsedCsv[0], growable: false);
 
-  if ([
-    nameColumnIndex,
-    joinTimeColumnIndex,
-    waitRoomColumnIndex,
-  ].contains(-1)) {
+  final nameColumnRegex = RegExp(
+    r'Name \(Original Name\)',
+    caseSensitive: false,
+  );
+  final nameColumnIndex = headerRow.indexWhere(nameColumnRegex.hasMatch);
+
+  final joinTimeRegex = RegExp('Join Time', caseSensitive: false);
+  final joinTimeColumnIndex = headerRow.indexWhere(joinTimeRegex.hasMatch);
+
+  final waitRoomColumnRegex = RegExp('In Waiting Room', caseSensitive: false);
+  final waitRoomColumnIndex = headerRow.indexWhere(
+    waitRoomColumnRegex.hasMatch,
+  );
+
+  if (nameColumnIndex == -1 ||
+      joinTimeColumnIndex == -1 ||
+      waitRoomColumnIndex == -1) {
     throw Exception(
       'Invalid CSV file. Please make sure that the CSV file contains the following columns: '
       '"Name (Original Name)", "Join Time", "In Waiting Room"',
@@ -58,37 +59,32 @@ List<String> getLateParticipants({
       .toList(growable: false);
 
   try {
-    final onTimeParticipants = waitingRoomData
-        .where((row) {
-          final formattedDateTime = convertDateFormat(row[joinTimeColumnIndex]);
+    final onTimeParticipants = <String>{};
+    final lateParticipants = <String>{};
 
-          return DateTime.parse(formattedDateTime).compareTo(filterDateTime) <=
-              0;
-        })
-        .map((e) => e[nameColumnIndex].toString().toLowerCase().trim())
-        .toSet();
+    for (final row in waitingRoomData) {
+      final name = row[nameColumnIndex].toString().toLowerCase().trim();
 
-    final lateParticipants = waitingRoomData
-        .where((row) {
-          final formattedDateTime = convertDateFormat(row[joinTimeColumnIndex]);
+      // Already confirmed on time; skip date parsing for reconnect rows
+      if (onTimeParticipants.contains(name)) continue;
 
-          return DateTime.parse(formattedDateTime).compareTo(filterDateTime) >
-              0;
-        })
-        .map((e) => e[nameColumnIndex].toString().toLowerCase().trim())
-        .toList();
+      final formattedDateTime = convertDateFormat(row[joinTimeColumnIndex]);
+      final joinTime = DateTime.parse(formattedDateTime);
 
-    // Remove late participants that are present in onTimeParticipants
-    // as they might have joined the meeting before the filter time
-    // but got disconnected and reconnected after the filter time
-    lateParticipants
-      ..removeWhere(onTimeParticipants.contains)
-      ..sort();
+      if (joinTime.isAfter(filterDateTime)) {
+        lateParticipants.add(name);
+      } else {
+        onTimeParticipants.add(name);
+        lateParticipants.remove(name);
+      }
+    }
 
-    return lateParticipants
-        .map((e) => e.capitalizeEveryWord())
-        .toSet()
-        .toList(growable: false);
+    final result = lateParticipants.toList(growable: false)..sort();
+    for (var i = 0; i < result.length; i++) {
+      result[i] = result[i].capitalizeEveryWord();
+    }
+
+    return result;
   } on Exception {
     throw Exception(
       'Invalid Join Time format. Please make sure that the Join Time column contains '
