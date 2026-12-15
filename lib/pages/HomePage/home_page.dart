@@ -208,7 +208,7 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
-  void _getLateParticipants() {
+  Future<void> _getLateParticipants() async {
     try {
       final lateParticipants = getLateParticipants(
         fileData: _fileData!,
@@ -218,7 +218,7 @@ class _HomePageState extends State<HomePage> {
       // Show a dialog with the late participants
       // Keep the dialog open until the user closes it
       // The dialog should have a button to copy the list of late participants
-      showAdaptiveDialog(
+      await showAdaptiveDialog<void>(
         context: context,
         builder: (context) {
           return LateParticipantsDialog(lateParticipants: lateParticipants);
@@ -226,6 +226,7 @@ class _HomePageState extends State<HomePage> {
         barrierDismissible: false,
       );
     } on Exception catch (e) {
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
