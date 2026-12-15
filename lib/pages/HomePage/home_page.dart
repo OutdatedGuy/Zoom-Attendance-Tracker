@@ -1,12 +1,12 @@
-import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 
+import 'functions/get_late_participants.dart';
 import 'widgets/file_name_preview.dart';
 import 'widgets/late_participants_dialog.dart';
 import 'widgets/my_filter_button.dart';
-import 'functions/get_late_participants.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -18,7 +18,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   Uint8List? _fileData;
   String? _fileName;
-  bool _isFileHovered = false;
+  var _isFileHovered = false;
 
   DateTime _filterDateTime = DateTime.now().copyWith(
     hour: 5,
@@ -79,7 +79,7 @@ class _HomePageState extends State<HomePage> {
                     controller: _dateController,
                     decoration: const InputDecoration(
                       icon: Icon(Icons.date_range),
-                      labelText: "Enter Date",
+                      labelText: 'Enter Date',
                       border: OutlineInputBorder(),
                     ),
                     readOnly: true,
@@ -92,7 +92,7 @@ class _HomePageState extends State<HomePage> {
                     controller: _timeController,
                     decoration: const InputDecoration(
                       icon: Icon(Icons.timer),
-                      labelText: "Enter Time",
+                      labelText: 'Enter Time',
                       border: OutlineInputBorder(),
                     ),
                     readOnly: true,

@@ -4,15 +4,15 @@ extension StringExtension on String {
       return this;
     }
 
-    List<String> words = split(" ");
+    List<String> words = split(' ');
     words = words.map((word) {
       if (word.isNotEmpty) {
-        return "${word[0].toUpperCase()}${word.substring(1)}";
+        return '${word[0].toUpperCase()}${word.substring(1)}';
       } else {
-        return "";
+        return '';
       }
     }).toList();
 
-    return words.join(" ");
+    return words.join(' ');
   }
 }

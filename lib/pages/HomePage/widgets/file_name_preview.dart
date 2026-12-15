@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:dotted_border/dotted_border.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FileNamePreview extends StatelessWidget {
   const FileNamePreview({super.key, required this.filePath});

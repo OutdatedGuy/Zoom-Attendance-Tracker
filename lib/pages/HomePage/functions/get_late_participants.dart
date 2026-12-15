@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:csv/csv.dart';
 import 'package:attendance_tracker/extensions/capitalize_every_word.dart';
+import 'package:csv/csv.dart';
 
 import 'convert_date_format.dart';
 
@@ -82,7 +82,7 @@ List<String> getLateParticipants({
     // as they might have joined the meeting before the filter time
     // but got disconnected and reconnected after the filter time
     lateParticipants
-      ..removeWhere((element) => onTimeParticipants.contains(element))
+      ..removeWhere(onTimeParticipants.contains)
       ..sort();
 
     return lateParticipants

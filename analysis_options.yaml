@@ -18,6 +18,9 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+  language:
+    strict-inference: true
+    strict-raw-types: true
 
 linter:
   # The lint rules applied to this project can be customized in the
@@ -31,8 +34,25 @@ linter:
   # `// ignore_for_file: name_of_lint` syntax on the line or in the file
   # producing the lint.
   rules:
-    # avoid_print: false  # Uncomment to disable the `avoid_print` rule
-    # prefer_single_quotes: true  # Uncomment to enable the `prefer_single_quotes` rule
+    - prefer_const_constructors
+    - prefer_const_literals_to_create_immutables
+    - prefer_const_declarations
+    - use_colored_box
+    - use_decorated_box
+    - use_string_buffers
+    - close_sinks
+    - unnecessary_lambdas
+    - avoid_dynamic_calls
+    - avoid_type_to_string
+    - unreachable_from_main
+    - avoid_classes_with_only_static_members
+    - avoid_redundant_argument_values
+    - unnecessary_async
+    - avoid_slow_async_io
+    - prefer_single_quotes
+    - directives_ordering
+    - omit_obvious_property_types
+    - omit_obvious_local_variable_types
 
 # Additional information about this file can be found at
 # https://dart.dev/guides/language/analysis-options

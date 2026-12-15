@@ -1,12 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:window_manager/window_manager.dart';
-import 'package:attendance_tracker/pages/HomePage/home_page.dart';
 
-void main() async {
+import 'pages/HomePage/home_page.dart';
+
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
   FlutterNativeSplash.remove();
 
