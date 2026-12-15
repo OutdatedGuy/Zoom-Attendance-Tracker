@@ -31,7 +31,7 @@ class AdaptiveAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     switch (Theme.of(context).platform) {
-      case TargetPlatform.iOS || TargetPlatform.macOS:
+      case .iOS || .macOS:
         return CupertinoDialogAction(
           onPressed: onPressed,
           isDestructiveAction: isDestructive,

@@ -53,7 +53,7 @@ class _HomePageState extends State<HomePage> {
                         ? Theme.of(context).colorScheme.primary
                               .withValues(alpha: 0.420)
                         : null,
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: const .all(.circular(12)),
                   ),
                   child: FileNamePreview(filePath: _fileName),
                 ),
@@ -61,8 +61,8 @@ class _HomePageState extends State<HomePage> {
             ),
             const SizedBox(height: 15),
             Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: .center,
+              mainAxisSize: .min,
               children: [
                 ElevatedButton(
                   onPressed: _selectFile,
@@ -74,7 +74,7 @@ class _HomePageState extends State<HomePage> {
                   child: _fileName == null
                       ? const SizedBox.shrink()
                       : Padding(
-                          padding: const EdgeInsets.only(left: 10.0),
+                          padding: const .only(left: 10.0),
                           child: FilledButton(
                             onPressed: _getLateParticipants,
                             child: const Text('Filter'),
@@ -84,13 +84,10 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(
-                vertical: 60.0,
-                horizontal: 30.0,
-              ),
+              padding: const .symmetric(vertical: 60.0, horizontal: 30.0),
               child: Wrap(
-                alignment: WrapAlignment.center,
-                crossAxisAlignment: WrapCrossAlignment.center,
+                alignment: .center,
+                crossAxisAlignment: .center,
                 spacing: 50,
                 runSpacing: 50,
                 children: [
@@ -196,7 +193,7 @@ class _HomePageState extends State<HomePage> {
   void _selectFile() async {
     try {
       final result = await FilePicker.pickFile(
-        type: FileType.custom,
+        type: .custom,
         allowedExtensions: const ['csv'],
         windowsOptions: const WindowsOptions(lockParentWindow: true),
         linuxOptions: const LinuxOptions(lockParentWindow: true),

@@ -29,16 +29,12 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Attendance Tracker',
       theme: ThemeData(
-        brightness: Brightness.light,
-        snackBarTheme: const SnackBarThemeData(
-          behavior: SnackBarBehavior.floating,
-        ),
+        brightness: .light,
+        snackBarTheme: const SnackBarThemeData(behavior: .floating),
       ),
       darkTheme: ThemeData(
-        brightness: Brightness.dark,
-        snackBarTheme: const SnackBarThemeData(
-          behavior: SnackBarBehavior.floating,
-        ),
+        brightness: .dark,
+        snackBarTheme: const SnackBarThemeData(behavior: .floating),
       ),
       home: const HomePage(),
       builder: (_, child) {

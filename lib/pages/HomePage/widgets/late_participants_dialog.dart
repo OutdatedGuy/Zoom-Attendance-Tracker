@@ -18,12 +18,12 @@ class _LateParticipantsDialogState extends State<LateParticipantsDialog> {
     return AlertDialog.adaptive(
       scrollable: true,
       title: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: .spaceBetween,
         children: [
           const Flexible(
             child: Text(
               'Late Participants',
-              style: TextStyle(fontWeight: FontWeight.bold),
+              style: TextStyle(fontWeight: .bold),
             ),
           ),
           IconButton(
@@ -37,7 +37,7 @@ class _LateParticipantsDialogState extends State<LateParticipantsDialog> {
         child: SelectableText(
           widget.lateParticipants.map((e) => '• $e').join('\n'),
           style: const TextStyle(fontSize: 16),
-          textAlign: TextAlign.left,
+          textAlign: .left,
         ),
       ),
       actions: [
