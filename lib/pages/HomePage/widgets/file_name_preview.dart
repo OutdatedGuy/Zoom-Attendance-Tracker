@@ -14,10 +14,10 @@ class FileNamePreview extends StatelessWidget {
         color: Theme.of(context).colorScheme.primary,
         strokeWidth: 2,
         strokeCap: .round,
-        dashPattern: filePath == null ? [6.9] : [1000, 0],
+        dashPattern: filePath == null ? const [6.9] : const [1000, 0],
       ),
       child: Container(
-        width: MediaQuery.of(context).size.width * 0.8,
+        width: MediaQuery.sizeOf(context).width * 0.8,
         constraints: const BoxConstraints(minWidth: 100, maxWidth: 600),
         decoration: BoxDecoration(
           color: filePath != null
