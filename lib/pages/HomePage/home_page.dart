@@ -36,91 +36,95 @@ class _HomePageState extends State<HomePage> {
     return Scaffold(
       appBar: AppBar(title: const Text('Attendance Tracker for Zoom')),
       resizeToAvoidBottomInset: false,
-      body: Column(
-        children: <Widget>[
-          const Row(),
-          const SizedBox(height: 35),
-          DropTarget(
-            onDragDone: _onDragDone,
-            onDragEntered: (_) => setState(() => _isFileHovered = true),
-            onDragExited: (_) => setState(() => _isFileHovered = false),
-            child: GestureDetector(
-              onTap: _selectFile,
-              child: Container(
-                foregroundDecoration: BoxDecoration(
-                  color: _isFileHovered
-                      ? Theme.of(context).colorScheme.primary
-                            .withValues(alpha: 0.420)
-                      : null,
-                  borderRadius: BorderRadius.circular(12),
+      body: SingleChildScrollView(
+        child: Column(
+          children: <Widget>[
+            const Row(),
+            const SizedBox(height: 35),
+            DropTarget(
+              onDragDone: _onDragDone,
+              onDragEntered: (_) => setState(() => _isFileHovered = true),
+              onDragExited: (_) => setState(() => _isFileHovered = false),
+              child: GestureDetector(
+                onTap: _selectFile,
+                child: Container(
+                  foregroundDecoration: BoxDecoration(
+                    color: _isFileHovered
+                        ? Theme.of(context).colorScheme.primary
+                              .withValues(alpha: 0.420)
+                        : null,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: FileNamePreview(filePath: _fileName),
                 ),
-                child: FileNamePreview(filePath: _fileName),
               ),
             ),
-          ),
-          const SizedBox(height: 15),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ElevatedButton(
-                onPressed: _selectFile,
-                child: const Text('Select File'),
-              ),
-              AnimatedSize(
-                duration: const Duration(milliseconds: 300),
-                curve: Curves.easeInOut,
-                child: _fileName == null
-                    ? const SizedBox.shrink()
-                    : Padding(
-                        padding: const EdgeInsets.only(left: 10.0),
-                        child: FilledButton(
-                          onPressed: _getLateParticipants,
-                          child: const Text('Filter'),
-                        ),
-                      ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 60),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 30.0),
-            child: Wrap(
-              alignment: WrapAlignment.center,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 50,
-              runSpacing: 50,
+            const SizedBox(height: 15),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(
-                  width: 300,
-                  child: TextField(
-                    controller: _dateController,
-                    decoration: const InputDecoration(
-                      icon: Icon(Icons.date_range),
-                      labelText: 'Enter Date',
-                      border: OutlineInputBorder(),
-                    ),
-                    readOnly: true,
-                    onTap: _onEnterDatePressed,
-                  ),
+                ElevatedButton(
+                  onPressed: _selectFile,
+                  child: const Text('Select File'),
                 ),
-                SizedBox(
-                  width: 300,
-                  child: TextField(
-                    controller: _timeController,
-                    decoration: const InputDecoration(
-                      icon: Icon(Icons.timer),
-                      labelText: 'Enter Time',
-                      border: OutlineInputBorder(),
-                    ),
-                    readOnly: true,
-                    onTap: _onEnterTimePressed,
-                  ),
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 300),
+                  curve: Curves.easeInOut,
+                  child: _fileName == null
+                      ? const SizedBox.shrink()
+                      : Padding(
+                          padding: const EdgeInsets.only(left: 10.0),
+                          child: FilledButton(
+                            onPressed: _getLateParticipants,
+                            child: const Text('Filter'),
+                          ),
+                        ),
                 ),
               ],
             ),
-          ),
-        ],
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: 60.0,
+                horizontal: 30.0,
+              ),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 50,
+                runSpacing: 50,
+                children: [
+                  SizedBox(
+                    width: 300,
+                    child: TextField(
+                      controller: _dateController,
+                      decoration: const InputDecoration(
+                        icon: Icon(Icons.date_range),
+                        labelText: 'Enter Date',
+                        border: OutlineInputBorder(),
+                      ),
+                      readOnly: true,
+                      onTap: _onEnterDatePressed,
+                    ),
+                  ),
+                  SizedBox(
+                    width: 300,
+                    child: TextField(
+                      controller: _timeController,
+                      decoration: const InputDecoration(
+                        icon: Icon(Icons.timer),
+                        labelText: 'Enter Time',
+                        border: OutlineInputBorder(),
+                      ),
+                      readOnly: true,
+                      onTap: _onEnterTimePressed,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
