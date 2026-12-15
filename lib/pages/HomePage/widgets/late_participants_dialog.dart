@@ -1,8 +1,6 @@
-// Flutter Packages
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
-// Widgets
 import 'adaptive_action.dart';
 
 class LateParticipantsDialog extends StatefulWidget {

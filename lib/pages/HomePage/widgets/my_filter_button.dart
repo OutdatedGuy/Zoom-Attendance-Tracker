@@ -1,4 +1,3 @@
-// Flutter Packages
 import 'package:material_ui/material_ui.dart';
 
 class MyFilterButton extends StatelessWidget {

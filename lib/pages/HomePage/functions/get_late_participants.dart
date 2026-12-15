@@ -1,14 +1,9 @@
-// Dart Packages
 import 'dart:convert';
 import 'dart:typed_data';
 
-// Third Party Packages
 import 'package:csv/csv.dart';
-
-// Extensions
 import 'package:attendance_tracker/extensions/capitalize_every_word.dart';
 
-// Functions
 import 'convert_date_format.dart';
 
 /// Used to get the list of participants who joined the meeting late.

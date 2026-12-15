@@ -1,7 +1,4 @@
-// Flutter Packages
 import 'package:material_ui/material_ui.dart';
-
-// Third Party Packages
 import 'package:dotted_border/dotted_border.dart';
 
 class FileNamePreview extends StatelessWidget {

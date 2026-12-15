@@ -1,17 +1,11 @@
-// Flutter Packages
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-
-// Third Party Packages
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:file_picker/file_picker.dart';
 
-// Widgets
 import 'widgets/file_name_preview.dart';
 import 'widgets/late_participants_dialog.dart';
 import 'widgets/my_filter_button.dart';
-
-// Functions
 import 'functions/get_late_participants.dart';
 
 class HomePage extends StatefulWidget {
