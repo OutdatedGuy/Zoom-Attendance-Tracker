@@ -9,13 +9,14 @@ import 'pages/HomePage/home_page.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  FlutterNativeSplash.remove();
 
   if (!kIsWeb && (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
     WindowManager.instance.getCurrent()
       ?..minimumSize = const Size(320, 480).toNative()
       ..contentSize = const Size(800, 660).toNative();
   }
+
+  if (kIsWeb) FlutterNativeSplash.remove();
 
   runApp(const MyApp());
 }
