@@ -132,11 +132,9 @@ class _HomePageState extends State<HomePage> {
   void _onDragDone(DropDoneDetails data) async {
     try {
       for (final file in data.files) {
-        if ((file.mimeType != null && file.mimeType != 'text/csv') ||
-            file.name.split('.').last.toLowerCase() != 'csv' ||
-            file.name.split('.').length == 1) {
-          continue;
-        }
+        if (file.mimeType != null && file.mimeType != 'text/csv') continue;
+        if (file.name.split('.').length == 1) continue;
+        if (file.name.split('.').last.toLowerCase() != 'csv') continue;
 
         _fileData = await file.readAsBytes();
         _fileName = file.name;
