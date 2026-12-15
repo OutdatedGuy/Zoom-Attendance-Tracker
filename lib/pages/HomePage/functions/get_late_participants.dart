@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:attendance_tracker/extensions/capitalize_every_word.dart';
+import 'package:attendance_tracker/extensions/capitalize_string.dart';
 import 'package:csv/csv.dart';
 
 import 'convert_date_format.dart';
