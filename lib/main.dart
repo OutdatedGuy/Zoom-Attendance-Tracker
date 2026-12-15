@@ -28,22 +28,23 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Attendance Tracker',
-      theme: _getThemeData(),
-      darkTheme: _getThemeData(brightness: Brightness.dark),
+      theme: ThemeData(
+        brightness: Brightness.light,
+        snackBarTheme: const SnackBarThemeData(
+          behavior: SnackBarBehavior.floating,
+        ),
+      ),
+      darkTheme: ThemeData(
+        brightness: Brightness.dark,
+        snackBarTheme: const SnackBarThemeData(
+          behavior: SnackBarBehavior.floating,
+        ),
+      ),
       home: const HomePage(),
       builder: (_, child) {
         if (child == null) return const SizedBox.shrink();
         return MaterialUiCompatibilityBridge(child: child);
       },
-    );
-  }
-
-  ThemeData _getThemeData({Brightness brightness = Brightness.light}) {
-    return ThemeData(
-      brightness: brightness,
-      snackBarTheme: const SnackBarThemeData(
-        behavior: SnackBarBehavior.floating,
-      ),
     );
   }
 }
