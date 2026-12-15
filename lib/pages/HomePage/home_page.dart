@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 import 'functions/get_late_participants.dart';
 import 'widgets/file_name_preview.dart';
 import 'widgets/late_participants_dialog.dart';
-import 'widgets/my_filter_button.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -60,9 +59,28 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           const SizedBox(height: 15),
-          ElevatedButton(
-            onPressed: _selectFile,
-            child: const Text('Select File'),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ElevatedButton(
+                onPressed: _selectFile,
+                child: const Text('Select File'),
+              ),
+              AnimatedSize(
+                duration: const Duration(milliseconds: 300),
+                curve: Curves.easeInOut,
+                child: _fileName == null
+                    ? const SizedBox.shrink()
+                    : Padding(
+                        padding: const EdgeInsets.only(left: 10.0),
+                        child: FilledButton(
+                          onPressed: _getLateParticipants,
+                          child: const Text('Filter'),
+                        ),
+                      ),
+              ),
+            ],
           ),
           const SizedBox(height: 60),
           Padding(
@@ -102,12 +120,6 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
           ),
-          const Spacer(),
-          MyFilterButton(
-            hidden: _fileName == null,
-            onPressed: _getLateParticipants,
-          ),
-          const Spacer(),
         ],
       ),
     );
