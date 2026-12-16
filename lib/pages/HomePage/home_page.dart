@@ -1,6 +1,7 @@
 import 'package:desktop_drop/desktop_drop.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
+import 'package:loader_overlay/loader_overlay.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'functions/get_late_participants.dart';
@@ -126,8 +127,11 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  void _onDragDone(DropDoneDetails data) async {
+  Future<void> _onDragDone(DropDoneDetails data) async {
     try {
+      context.loaderOverlay.show();
+      await Future.pause(const Duration(milliseconds: 350));
+
       for (final file in data.files) {
         if (file.mimeType != null && file.mimeType != 'text/csv') continue;
         if (file.name.split('.').length == 1) continue;
@@ -150,6 +154,9 @@ class _HomePageState extends State<HomePage> {
           backgroundColor: Colors.red,
         ),
       );
+    } finally {
+      await Future.pause(const Duration(milliseconds: 350));
+      if (mounted) context.loaderOverlay.hide();
     }
   }
 
@@ -190,8 +197,11 @@ class _HomePageState extends State<HomePage> {
     _timeController.text = pickedTime.format(context);
   }
 
-  void _selectFile() async {
+  Future<void> _selectFile() async {
     try {
+      context.loaderOverlay.show();
+      await Future.pause(const Duration(milliseconds: 350));
+
       final result = await FilePicker.pickFile(
         type: .custom,
         allowedExtensions: const ['csv'],
@@ -216,6 +226,9 @@ class _HomePageState extends State<HomePage> {
           backgroundColor: Colors.red,
         ),
       );
+    } finally {
+      await Future.pause(const Duration(milliseconds: 350));
+      if (mounted) context.loaderOverlay.hide();
     }
   }
 

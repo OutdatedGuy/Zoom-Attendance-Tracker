@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:window_manager/window_manager.dart';
 
 import 'pages/HomePage/home_page.dart';
+import 'widgets/overlay_loader.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -39,7 +40,9 @@ class MyApp extends StatelessWidget {
       home: const HomePage(),
       builder: (_, child) {
         if (child == null) return const SizedBox.shrink();
-        return MaterialUiCompatibilityBridge(child: child);
+        return MaterialUiCompatibilityBridge(
+          child: OverlayLoader(child: child),
+        );
       },
     );
   }
