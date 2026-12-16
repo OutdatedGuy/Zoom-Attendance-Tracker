@@ -19,6 +19,7 @@ class FileNamePreview extends StatelessWidget {
       child: Container(
         width: MediaQuery.sizeOf(context).width * 0.8,
         constraints: const BoxConstraints(minWidth: 100, maxWidth: 600),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: filePath != null
               ? Theme.brightnessOf(context) == .dark
