@@ -92,8 +92,9 @@ msix_config:
   display_name: Attendance Tracker for Zoom
   publisher_display_name: OutdatedGuy
   identity_name: rocks.outdatedguy.zoom-attendance-tracker
-  logo_path: ./installers/msix_creator/installer_logo.png
+  logo_path: assets/windows_logo.png
   trim_logo: false
   icons_background_color: "#F47117"
-  output_path: installers/msix_creator/dist/
-  output_name: ZAT Installer
+  output_path: new-version/windows/
+  output_name: Attendance Tracker for Zoom-v
+  build_windows: false

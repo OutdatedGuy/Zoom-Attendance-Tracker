@@ -50,11 +50,5 @@ app.*.map.json
 # Development Scripts
 scripts/
 
-# Installer Files
-installers/**/*.aab
-installers/**/*.apk
-installers/**/*.ipa
-installers/**/*.app
-installers/**/*.dmg
-installers/**/*.msix
-installers/web/
+# Build output for new versions
+new-version/
