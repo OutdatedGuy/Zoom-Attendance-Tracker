@@ -1,3 +1,4 @@
+import 'dart:ffi';
 import 'dart:io';
 
 Future<void> main(List<String> args) async {
@@ -116,7 +117,8 @@ Future<void> main(List<String> args) async {
         '--obfuscate',
         '--split-debug-info=build/obfuscation-debug-symbols/windows',
       ]);
-      await run('dart', const ['run', 'msix:create']);
+      final architecture = Abi.current() == Abi.windowsArm64 ? 'arm64' : 'x64';
+      await run('dart', ['run', 'msix:create', '--architecture', architecture]);
       await openFolder('new-version/windows');
   }
 }
