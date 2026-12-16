@@ -93,7 +93,13 @@ Future<void> main(List<String> args) async {
       ]);
 
     case 'web':
-      await run('flutter', const ['build', 'web', '--release', '--wasm']);
+      await run('flutter', const [
+        'build',
+        'web',
+        '--release',
+        '--wasm',
+        ' --web-content-hash',
+      ]);
 
       // Cross-platform replacement for: sed -i '' ... build/web/version.json
       final versionFile = File('build/web/version.json');
