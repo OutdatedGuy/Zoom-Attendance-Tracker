@@ -35,7 +35,10 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Attendance Tracker for Zoom')),
+      appBar: AppBar(
+        title: const Text('Attendance Tracker for Zoom'),
+        centerTitle: true,
+      ),
       resizeToAvoidBottomInset: false,
       body: SingleChildScrollView(
         child: Column(
