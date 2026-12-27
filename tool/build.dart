@@ -1,3 +1,4 @@
+import 'dart:ffi';
 import 'dart:io';
 
 Future<void> main(List<String> args) async {
@@ -22,6 +23,8 @@ Future<void> main(List<String> args) async {
     exit(1);
   }
 
+  final version = readPubspecVersion();
+
   // Common prep steps
   await run('flutter', const ['clean']);
   await run('flutter', const ['pub', 'get']);
@@ -37,7 +40,7 @@ Future<void> main(List<String> args) async {
       ]);
       copyFile(
         'build/app/outputs/bundle/release/app-release.aab',
-        'new-version/android/Attendance Tracker for Zoom-v.aab',
+        'new-version/android/AttendanceTrackerForZoom-v$version.aab',
       );
       await openFolder('new-version/android');
 
@@ -65,7 +68,7 @@ Future<void> main(List<String> args) async {
       ]);
       copyFile(
         'build/ios/ipa/zoom_tracker.ipa',
-        'new-version/ios/Attendance Tracker for Zoom-v.ipa',
+        'new-version/ios/AttendanceTrackerForZoom-v$version.ipa',
       );
       await openFolder('new-version/ios');
 
@@ -98,7 +101,7 @@ Future<void> main(List<String> args) async {
         'web',
         '--release',
         '--wasm',
-        ' --web-content-hash',
+        '--web-content-hash',
       ]);
 
       // Cross-platform replacement for: sed -i '' ... build/web/version.json
@@ -122,9 +125,40 @@ Future<void> main(List<String> args) async {
         '--obfuscate',
         '--split-debug-info=build/obfuscation-debug-symbols/windows',
       ]);
-      await run('dart', const ['run', 'msix:create']);
+      final architecture = Abi.current() == Abi.windowsArm64 ? 'arm64' : 'x64';
+      await run('dart', [
+        'run',
+        'msix:create',
+        '--architecture',
+        architecture,
+        '--version',
+        toMsixVersion(version),
+        '--output-name',
+        'AttendanceTrackerForZoom-$architecture-v$version',
+      ]);
       await openFolder('new-version/windows');
   }
+}
+
+String readPubspecVersion() {
+  final pubspec = File('pubspec.yaml').readAsStringSync();
+  final match = RegExp(
+    r'^version:\s*([^\s#]+)',
+    multiLine: true,
+  ).firstMatch(pubspec);
+  if (match == null) {
+    stderr.writeln('Error: Could not find version in pubspec.yaml.');
+    exit(1);
+  }
+  return match.group(1)!.split('+').first;
+}
+
+String toMsixVersion(String version) {
+  final parts = version.split('.');
+  while (parts.length < 3) {
+    parts.add('0');
+  }
+  return '${parts.take(3).join('.')}.0';
 }
 
 Future<void> run(String executable, List<String> args) async {
