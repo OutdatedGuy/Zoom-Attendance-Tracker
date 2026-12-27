@@ -3,6 +3,7 @@ import 'dart:io';
 
 Future<void> main(List<String> args) async {
   const validTargets = {'android', 'ios', 'macos', 'web', 'windows'};
+  const executableName = 'AttendanceTrackerForZoom';
 
   if (args.isEmpty || !validTargets.contains(args.first.toLowerCase())) {
     stderr.writeln(
@@ -23,6 +24,11 @@ Future<void> main(List<String> args) async {
     exit(1);
   }
 
+  final obfuscationFlags = [
+    '--obfuscate',
+    '--split-debug-info=build/obfuscation-debug-symbols/$target',
+  ];
+
   final version = readPubspecVersion();
 
   // Common prep steps
@@ -31,18 +37,13 @@ Future<void> main(List<String> args) async {
 
   switch (target) {
     case 'android':
-      await run('flutter', const [
-        'build',
-        'appbundle',
-        '--release',
-        '--obfuscate',
-        '--split-debug-info=build/obfuscation-debug-symbols/android',
-      ]);
+      await run('flutter', ['build', 'appbundle', ...obfuscationFlags]);
       copyFile(
         'build/app/outputs/bundle/release/app-release.aab',
-        'new-version/android/AttendanceTrackerForZoom-v$version.aab',
+        'new-version/$target/$executableName-v$version.aab',
       );
-      await openFolder('new-version/android');
+      await zipSymbols(target);
+      await openFolder('new-version/$target');
 
     case 'ios':
       await run('xcodebuild', const [
@@ -59,18 +60,13 @@ Future<void> main(List<String> args) async {
         '-scheme',
         'Runner',
       ]);
-      await run('flutter', const [
-        'build',
-        'ipa',
-        '--release',
-        '--obfuscate',
-        '--split-debug-info=build/obfuscation-debug-symbols/ios',
-      ]);
+      await run('flutter', ['build', 'ipa', ...obfuscationFlags]);
       copyFile(
-        'build/ios/ipa/zoom_tracker.ipa',
-        'new-version/ios/AttendanceTrackerForZoom-v$version.ipa',
+        'build/$target/ipa/zoom_tracker.ipa',
+        'new-version/$target/$executableName-v$version.ipa',
       );
-      await openFolder('new-version/ios');
+      await zipSymbols(target);
+      await openFolder('new-version/$target');
 
     case 'macos':
       await run('xcodebuild', const [
@@ -87,19 +83,13 @@ Future<void> main(List<String> args) async {
         '-scheme',
         'Runner',
       ]);
-      await run('flutter', const [
-        'build',
-        'macos',
-        '--release',
-        '--obfuscate',
-        '--split-debug-info=build/obfuscation-debug-symbols/macos',
-      ]);
+      await run('flutter', ['build', 'macos', ...obfuscationFlags]);
+      await zipSymbols(target);
 
     case 'web':
       await run('flutter', const [
         'build',
         'web',
-        '--release',
         '--wasm',
         '--web-content-hash',
       ]);
@@ -115,16 +105,10 @@ Future<void> main(List<String> args) async {
       final outDir = Directory('new-version/web');
       if (outDir.existsSync()) outDir.deleteSync(recursive: true);
       copyDirectory(Directory('build/web'), outDir);
-      await openFolder('new-version/web');
+      await openFolder('new-version');
 
     case 'windows':
-      await run('flutter', const [
-        'build',
-        'windows',
-        '--release',
-        '--obfuscate',
-        '--split-debug-info=build/obfuscation-debug-symbols/windows',
-      ]);
+      await run('flutter', ['build', 'windows', ...obfuscationFlags]);
       final architecture = Abi.current() == Abi.windowsArm64 ? 'arm64' : 'x64';
       await run('dart', [
         'run',
@@ -134,9 +118,55 @@ Future<void> main(List<String> args) async {
         '--version',
         toMsixVersion(version),
         '--output-name',
-        'AttendanceTrackerForZoom-$architecture-v$version',
+        '$executableName-$architecture-v$version',
       ]);
-      await openFolder('new-version/windows');
+      await zipSymbols(target, archSuffix: architecture);
+      await openFolder('new-version/$target');
+  }
+}
+
+Future<void> zipSymbols(String target, {String? archSuffix}) async {
+  final symbolsDir = Directory('build/obfuscation-debug-symbols/$target');
+  if (!symbolsDir.existsSync() || symbolsDir.listSync().isEmpty) {
+    stderr.writeln(
+      'Error: No obfuscation symbols found at ${symbolsDir.path}.',
+    );
+    exit(1);
+  }
+
+  final outDir = Directory('new-version/$target');
+  outDir.createSync(recursive: true);
+
+  final suffix = archSuffix == null ? '' : '-$archSuffix';
+  final zipFile = File(
+    '${outDir.path}${Platform.pathSeparator}obfuscation-debug-symbols$suffix.zip',
+  );
+  if (zipFile.existsSync()) {
+    zipFile.deleteSync();
+  }
+
+  final absZipPath = zipFile.absolute.path;
+  stdout.writeln('\n> Zipping ${symbolsDir.path} -> ${zipFile.path}');
+
+  final ProcessResult result;
+  if (Platform.isWindows) {
+    result = await Process.run('powershell', [
+      '-NoProfile',
+      '-Command',
+      'Compress-Archive -Path * -DestinationPath "$absZipPath" -Force',
+    ], workingDirectory: symbolsDir.path);
+  } else {
+    result = await Process.run('zip', [
+      '-r',
+      '-q',
+      absZipPath,
+      '.',
+    ], workingDirectory: symbolsDir.path);
+  }
+
+  if (result.exitCode != 0) {
+    stderr.writeln('Failed to zip symbols: ${result.stderr}');
+    exit(result.exitCode);
   }
 }
 
