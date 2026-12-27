@@ -29,7 +29,7 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
-  csv: ^8.1.0
+  csv: ^9.0.0
   cupertino_icons: ^2.0.0
   cupertino_ui: ^1.1.8
   desktop_drop: ^0.8.4
